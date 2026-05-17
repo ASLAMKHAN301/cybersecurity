@@ -1,4 +1,9 @@
 import { useState } from "react";
+import heroBg from "./assets/christin-hume-mfB1B1s4sMc-unsplash.jpg";
+import objectivesBg  from "./assets/ofspace-llc-VKdu4XuAIfM-unsplash.jpg";
+import toolsBg  from "./assets/priscilla-du-preez-OEdkPaxYMXU-unsplash .jpg";
+import whyUsBg  from "./assets/surface-CqQWt4a-XfY-unsplash.jpg";
+import bottomCtaBg  from "./assets/syful-islam-sW1_Yx5b54k-unsplash.jpg";
 
 /* ─── Design tokens ──────────────────────────────────────────────────────────── */
 const C = {
@@ -223,7 +228,19 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden" style={{ background: C.navy }}>
+    <section className="relative overflow-hidden" style={{ background: C.navy,
+      backgroundImage: `
+      linear-gradient(
+        rgba(0,0,0,0.82),
+        rgba(0,0,0,0.86)
+      ),
+      url(${heroBg})
+    `,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backdropFilter: "blur(6px)",
+     }}>
       <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ background: C.gold }} />
       <GridOverlay opacity={0.06} />
 
@@ -386,14 +403,79 @@ const Hero = () => {
 ══════════════════════════════════════════════════════════════════════════════ */
 const TrustStrip = () => {
   const companies = [
-    { name: "HDFC Bank",  sector: "Banking"       },
-    { name: "TCS",        sector: "Technology"     },
-    { name: "Infosys",    sector: "IT Services"    },
-    { name: "Deloitte",   sector: "Consulting"     },
-    { name: "PwC India",  sector: "Risk Advisory"  },
-    { name: "Paytm",      sector: "Fintech"        },
-    { name: "Wipro",      sector: "IT Services"    },
-    { name: "Accenture",  sector: "Consulting"     },
+    {
+      name: "HDFC Bank",
+      sector: "Banking",
+      logo: <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0knfosma2F1AIrXUEyWgR8cVpK5GfX8G2Hg&s"
+        alt=""
+        srcset=""
+      />
+      ,
+    },
+    {
+      name: "TCS",
+      sector: "Technology",
+      logo: <img
+        src="https://i.logos-download.com/113971/29583-s2560-9598f09d0f40cf2bc3d3c47217493980.png/Tata_Consultancy_Services_Logo_2020-s2560.png?dl"
+        alt=""
+        srcset=""
+      />,
+    },
+    {
+      name: "Infosys",
+      sector: "IT Services",
+      logo: <img
+        src="https://w7.pngwing.com/pngs/687/655/png-transparent-infosys-logo.png"
+        alt=""
+        srcset=""
+      />,
+    },
+    {
+      name: "Deloitte",
+      sector: "Consulting",
+      logo: <img
+        src="https://media.tenor.com/YEFYngr6qwUAAAAe/deloitte-logo.png"
+        alt=""
+        srcset=""
+      />,
+    },
+    {
+      name: "PwC India",
+      sector: "Risk Advisory",
+      logo: <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP9XVqDZOSzShCO6XMTya8wqxH4I3BLsSBYg&s"
+        alt=""
+        srcset=""
+      />,
+    },
+    {
+      name: "Paytm",
+      sector: "Fintech",
+      logo: <img
+        src="https://images.seeklogo.com/logo-png/50/1/paytm-logo-png_seeklogo-501241.png"
+        alt=""
+        srcset=""
+      />,
+    },
+    {
+      name: "Wipro",
+      sector: "IT Services",
+      logo: <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Wipro_Primary_Logo_Color_RGB.svg/1280px-Wipro_Primary_Logo_Color_RGB.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+        alt=""
+        srcset=""
+      />,
+    },
+    {
+      name: "Accenture",
+      sector: "Consulting",
+      logo: <img
+        src="https://www.vhv.rs/dpng/d/614-6144586_accenture-logo-icon-hd-png-download.png"
+        alt=""
+        srcset=""
+      />,
+    },
   ];
 
   /* Duplicate so the seam is invisible */
@@ -467,10 +549,10 @@ const TrustStrip = () => {
               >
                 {/* Badge */}
                 <div
-                  className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center flex-shrink-0"
-                  style={{ background: C.navy }}
+                  className="w-7 h-7 flex items-center justify-center"
+                  
                 >
-                  <StarIcon />
+                  {c.logo}
                 </div>
 
                 <strong
@@ -592,7 +674,19 @@ const Objectives = () => {
     { num: "03", title: "Deploy", desc: "Execute two complete real-world security engagements — one offensive, one defensive — producing deliverables that match industry standards. Leave with a portfolio that speaks louder than any certificate alone." },
   ];
   return (
-    <section id="objectives" className="relative overflow-hidden py-14 md:py-[88px]" style={{ background: C.navy }}>
+    <section id="objectives" className="relative overflow-hidden py-14 md:py-[88px]" style={{ background: C.navy,
+      backgroundImage: `
+      linear-gradient(
+        rgba(0,0,0,0.82),
+        rgba(0,0,0,0.86)
+      ),
+      url(${objectivesBg})
+    `,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backdropFilter: "blur(6px)",
+     }}>
       <GridOverlay opacity={0.05} />
       <Wrap className="relative z-10">
         <Eyebrow label="Programme Objectives" dark />
@@ -692,18 +786,62 @@ const Curriculum = () => {
 ══════════════════════════════════════════════════════════════════════════════ */
 const Tools = () => {
   const tools = [
-    { icon: "🐉", name: "Kali Linux", desc: "The professional OS for ethical hacking and penetration testing engagements" },
-    { icon: "🔬", name: "Metasploit", desc: "Industry-standard exploitation framework for vulnerability research and red team ops" },
-    { icon: "🕷", name: "Burp Suite", desc: "Web application security testing — proxy, scanner, intruder, and repeater workflows" },
-    { icon: "📡", name: "Wireshark", desc: "Network packet analysis and protocol dissection for offense and forensics" },
-    { icon: "🔭", name: "Splunk", desc: "Enterprise SIEM — log ingestion, search, dashboards, and correlation rules" },
-    { icon: "🛡", name: "Nessus / OpenVAS", desc: "Vulnerability scanning and assessment for enterprise infrastructure audits" },
-    { icon: "🧬", name: "Volatility", desc: "Memory forensics framework for malware analysis and incident investigation" },
-    { icon: "☁️", name: "AWS Security Hub", desc: "Cloud security posture management, findings aggregation, and automated compliance checks" },
+    { icon: <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Kali-dragon-icon.svg/1280px-Kali-dragon-icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+        alt=""
+        srcset=""
+      />, name: "Kali Linux", desc: "The professional OS for ethical hacking and penetration testing engagements" },
+    { icon:  <img
+        src="https://play-lh.googleusercontent.com/PjfzpTbZMKywkKDtX1dLkzZroAZCLTwGrwIL3acVg_-DGeP4dYkKt_Z6R8bpaOReLQ=w240-h480-rw"
+        alt=""
+        srcset=""
+      />, name: "Metasploit", desc: "Industry-standard exploitation framework for vulnerability research and red team ops" },
+    { icon:  <img
+        src="https://media.licdn.com/dms/image/sync/v2/D4D27AQEdAB2dVddRlg/articleshare-shrink_800/articleshare-shrink_800/0/1732611581747?e=2147483647&v=beta&t=NU2TcFaI3V-O0ifuk9BcRDJbIZLUTql23f8UYHs1_oQ"
+        alt=""
+        srcset=""
+      />, name: "Burp Suite", desc: "Web application security testing — proxy, scanner, intruder, and repeater workflows" },
+    { icon:  <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMu8ushpqeiuRhmg6Wl6YFWDNo5lXciO9WLw&s"
+        alt=""
+        srcset=""
+      />, name: "Wireshark", desc: "Network packet analysis and protocol dissection for offense and forensics" },
+    { icon:  <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFTuGg_FgSBeGRi9YaUo7Xvs_Qw4haHLpLYQ&sg"
+        alt=""
+        srcset=""
+      />, name: "Splunk", desc: "Enterprise SIEM — log ingestion, search, dashboards, and correlation rules" },
+    { icon:  <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrxru52r9oV5RfU8DCCfsI772sKxha1NpoSQ&s"
+        alt=""
+        srcset=""
+      />, name: "Nessus / OpenVAS", desc: "Vulnerability scanning and assessment for enterprise infrastructure audits" },
+    { icon:  <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyX3JYr04P9gNoMTx2pD3JK5wFczhjRncw_Q&s"
+        alt=""
+        srcset=""
+      />, name: "Volatility", desc: "Memory forensics framework for malware analysis and incident investigation" },
+    { icon:  <img
+        src="https://www.devopsschool.com/blog/wp-content/uploads/2023/09/image-569.png"
+        alt=""
+        srcset=""
+      />, name: "AWS Security Hub", desc: "Cloud security posture management, findings aggregation, and automated compliance checks" },
   ];
   return (
     <section id="tools" className="relative overflow-hidden py-14 md:py-[88px] border-b"
-      style={{ background: C.navy, borderColor: "rgba(255,255,255,0.08)" }}>
+      style={{ background: C.navy, borderColor: "rgba(255,255,255,0.08)",
+        backgroundImage: `
+      linear-gradient(
+        rgba(0,0,0,0.82),
+        rgba(0,0,0,0.86)
+      ),
+      url(${toolsBg})
+    `,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backdropFilter: "blur(6px)",
+       }}>
       <GridOverlay opacity={0.04} />
       <Wrap className="relative z-10">
         <Eyebrow label="Tools You Will Master" dark />
@@ -840,7 +978,19 @@ const WhyUs = () => {
     { icon: "🤝", title: "Placement Until You're Placed", desc: "A dedicated placement manager, active recruiter network, interview coaching, and ongoing support until you have an offer in hand." },
   ];
   return (
-    <section id="why" className="relative overflow-hidden py-14 md:py-[88px]" style={{ background: C.navy }}>
+    <section id="why" className="relative overflow-hidden py-14 md:py-[88px]" style={{ background: C.navy ,
+      backgroundImage: `
+      linear-gradient(
+        rgba(0,0,0,0.82),
+        rgba(0,0,0,0.86)
+      ),
+      url(${whyUsBg})
+    `,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backdropFilter: "blur(6px)",
+    }}>
       <GridOverlay opacity={0.05} />
       <Wrap className="relative z-10">
         <Eyebrow label="Why CodersBloom Security" dark />
@@ -1119,7 +1269,19 @@ const BottomCTA = () => {
   const inputStyle = (key) => ({ ...inputBase, borderColor: errors[key] ? C.gold : C.border });
 
   return (
-    <section id="enrol" className="relative overflow-hidden" style={{ background: C.navy }}>
+    <section id="enrol" className="relative overflow-hidden" style={{ background: C.navy,
+      backgroundImage: `
+      linear-gradient(
+        rgba(0,0,0,0.82),
+        rgba(0,0,0,0.86)
+      ),
+      url(${bottomCtaBg})
+    `,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backdropFilter: "blur(6px)",
+     }}>
       <GridOverlay opacity={0.05} />
       <div className="absolute bottom-0 left-0 right-0 h-[3px]" style={{ background: C.gold }} />
       <Wrap>
